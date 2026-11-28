@@ -50,8 +50,9 @@ namespace FinanceTrackerApi.Controllers
         { 
             if(newTransaction != null)
             {
+                newTransaction.Id = _transactions.Any() ? _transactions.Max(t => t.Id) + 1 : 1;
                 _transactions.Add(newTransaction);
-                return Ok(newTransaction);
+                return CreatedAtAction(nameof(GetById), new { id = newTransaction.Id },newTransaction);
             }
             else
             {
