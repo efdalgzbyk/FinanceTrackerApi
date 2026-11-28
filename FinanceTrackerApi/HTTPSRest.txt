@@ -1,0 +1,169 @@
+HTTP STATUS CODES (HTTP DURUM KODLARI)
+
+Bir tarayıcı veya istemci web sunucusundan bir hizmet istediğinde dönen durum mesajlarının listesi ve açıklamaları.
+
+
+
+==================================================
+
+1XX Informational (Bilgilendirme)
+
+==================================================
+
+100 - Continue: Sunucu isteğin başlık kısmını aldı, istemci gövdeyi (body) göndermeye devam edebilir.
+
+101 - Switching Protocols: İstemcinin talep ettiği protokol değişikliği (örneğin HTTP'den WebSocket'e) sunucu tarafından kabul edildi.
+
+102 - Processing: Sunucu isteği aldı ve işliyor ancak henüz bir yanıt hazır değil (zaman aşımını önler).
+
+
+
+==================================================
+
+2XX Success (Başarılı)
+
+==================================================
+
+200 - OK: İstek başarılı oldu ve beklenen yanıt döndürüldü.
+
+201 - Created: İstek başarılı oldu ve sonucunda yeni bir kaynak oluşturuldu (genellikle POST işlemlerinde).
+
+202 - Accepted: İstek işlenmek üzere kabul edildi ancak işlem henüz tamamlanmadı (asenkron süreçler).
+
+203 - Non-authoritative Information: İstek başarılı ancak dönen veri ana sunucudan değil, bir vekil sunucudan (proxy) geliyor.
+
+204 - No Content: İstek başarıyla işlendi ancak yanıt olarak döndürülecek bir içerik yok (genellikle DELETE veya PUT sonrası).
+
+205 - Reset Content: İstek başarılı; istemcinin mevcut belge görünümünü (örneğin bir formu) sıfırlaması gerekiyor.
+
+206 - Partial Content: İstenen kaynağın sadece belirli bir bölümü gönderildi (video akışı, duraklatılmış indirmeyi devam ettirme).
+
+207 - Multi-Status: Birden fazla alt işlemin farklı durum kodlarını tek yanıtta döndürür (WebDAV).
+
+208 - Already Reported: Önceki yanıtta zaten listelenmiş öğelerin tekrar edilmesini önler (WebDAV).
+
+226 - IM Used: Sunucu, kaynağa uygulanan bir veya daha fazla örnek manipülasyonunun sonucunu döndürdü.
+
+
+
+==================================================
+
+3XX Redirectional (Yönlendirme)
+
+==================================================
+
+300 - Multiple Choices: İstek için birden fazla olası seçenek var; istemcinin bunlardan birini seçmesi gerekiyor.
+
+301 - Moved Permanently: İstenen kaynak kalıcı olarak yeni bir URL'ye taşındı.
+
+302 - Found: İstenen kaynak geçici olarak farklı bir URL'de bulunuyor.
+
+303 - See Other: İstemci, istenen kaynağa ulaşmak için belirtilen başka bir URL'ye GET isteği yapmalı.
+
+304 - Not Modified: Kaynak son istekten beri değişmedi; istemci önbellekteki (cache) sürümü kullanabilir.
+
+305 - Use Proxy: Kaynağa yalnızca belirtilen vekil sunucu (proxy) üzerinden erişilebilir (güvenlik nedeniyle artık kullanılmıyor).
+
+307 - Temporary Redirect: Kaynak geçici olarak taşındı; yönlendirme yapılırken HTTP metodu (POST/GET) değiştirilmez.
+
+308 - Permanent Redirect: Kaynak kalıcı olarak taşındı; yönlendirme yapılırken HTTP metodu değiştirilmez.
+
+
+
+==================================================
+
+4XX Client Error (İstemci Hatası)
+
+==================================================
+
+400 - Bad Request: Sunucu, hatalı sözdizimi veya geçersiz parametreler nedeniyle isteği anlayamadı.
+
+401 - Unauthorized: Kimlik doğrulama gerekiyor veya gönderilen kimlik bilgileri (token/şifre) geçersiz.
+
+402 - Payment Required: Gelecekteki dijital ödeme sistemleri için ayrılmış durum kodu.
+
+403 - Forbidden: İstemcinin kimliği biliniyor olsa bile bu kaynağa erişim yetkisi yok.
+
+404 - Not Found: İstenen kaynak sunucuda bulunamadı.
+
+405 - Method Not Allowed: Kullanılan HTTP metodu (örneğin GET yerine POST) bu uç nokta (endpoint) için desteklenmiyor.
+
+406 - Not Acceptable: Sunucu, istemcinin Accept başlığında istediği formatta bir yanıt üretemiyor.
+
+407 - Proxy Authentication Required: İstemcinin önce bir vekil sunucu (proxy) üzerinden kimlik doğrulaması yapması gerekiyor.
+
+408 - Request Timeout: Sunucu, istemciden tam bir istek beklerken zaman aşımına uğradı.
+
+409 - Conflict: İstek, sunucudaki mevcut durumla çakışıyor (örneğin zaten kayıtlı bir e-posta ile tekrar kayıt olma).
+
+410 - Gone: İstenen kaynak kalıcı olarak silindi ve bir daha erişilebilir olmayacak.
+
+411 - Length Required: Sunucu, istekte Content-Length başlığının belirtilmesini zorunlu kılıyor.
+
+412 - Precondition Failed: İstemcinin başlıkta belirttiği ön koşullardan biri sunucu tarafından karşılanmadı.
+
+413 - Payload Too Large: Gönderilen veri (örneğin yüklenen dosya), sunucunun kabul ettiği boyut sınırını aşıyor.
+
+414 - Request-URI Too Long: İstenen URL, sunucunun işleyebileceğinden çok daha uzun.
+
+415 - Unsupported Media Type: Gönderilen verinin formatı (örneğin JSON yerine XML) sunucu tarafından desteklenmiyor.
+
+416 - Requested Range Not Satisfiable: İstenen veri aralığı (Range), kaynağın boyutları dışında.
+
+417 - Expectation Failed: Sunucu, Expect başlığındaki beklentiyi karşılayamıyor.
+
+418 - I'm a teapot: 1 Nisan şakası (HTCPCP protokolü) olarak tanımlanmış kod; "Ben bir çaydanlığım, kahve demleyemem."
+
+421 - Misdirected Request: İstek, yanıt üretemeyen yanlış bir sunucuya yönlendirildi.
+
+422 - Unprocessable Entity: İsteğin sözdizimi doğru ancak içerdiği veriler anlamsal olarak hatalı (doğrulama/validation hatası).
+
+423 - Locked: Erişilmeye çalışılan kaynak şu anda kilitli (WebDAV).
+
+424 - Failed Dependency: Bu istek, daha önce başarısız olmuş başka bir isteğe bağımlı olduğu için başarısız oldu (WebDAV).
+
+426 - Upgrade Required: Sunucu mevcut protokolle isteği reddediyor; istemcinin daha yeni bir protokole geçmesi gerekiyor.
+
+428 - Precondition Required: Sunucu, veri çakışmalarını önlemek için isteğin koşullu olmasını zorunlu kılıyor.
+
+429 - Too Many Requests: İstemci belirli bir sürede çok fazla istek gönderdi (Rate Limiting).
+
+431 - Request Header Fields Too Large: İstek başlıkları (headers) sunucunun işleyebileceğinden çok büyük.
+
+444 - Connection Closed Without Response: Nginx'e özeldir; sunucu hiçbir yanıt vermeden bağlantıyı kapatır.
+
+451 - Unavailable For Legal Reasons: İstenen kaynağa yasal sebeplerle (mahkeme kararı, sansür vb.) erişilemiyor.
+
+499 - Client Closed Request: Nginx'e özeldir; sunucu isteği işlerken istemci bağlantıyı erken kapattı.
+
+
+
+==================================================
+
+5XX Server Error (Sunucu Hatası)
+
+==================================================
+
+500 - Internal Server Error: Sunucuda beklenmeyen genel bir hata oluştu.
+
+501 - Not Implemented: Sunucu, isteği yerine getirmek için gereken işlevselliği desteklemiyor.
+
+502 - Bad Gateway: Ağ geçidi (gateway) veya vekil sunucu, arkadaki sunucudan geçersiz bir yanıt aldı.
+
+503 - Service Unavailable: Sunucu şu anda isteği işleyemiyor (aşırı yüklenme veya bakım nedeniyle geçici olarak kapalı).
+
+504 - Gateway Timeout: Ağ geçidi veya vekil sunucu, arkadaki sunucudan zamanında yanıt alamadı.
+
+505 - HTTP Version Not Supported: İstekle kullanılan HTTP sürümü sunucu tarafından desteklenmiyor.
+
+506 - Variant Also Negotiates: Sunucuda dahili bir yapılandırma hatası (döngüsel içerik müzakeresi) var.
+
+507 - Insufficient Storage: Sunucuda isteği tamamlamak için yeterli depolama alanı yok (WebDAV).
+
+508 - Loop Detected: Sunucu isteği işlerken sonsuz bir döngü tespit etti (WebDAV).
+
+510 - Not Extended: Sunucunun isteği yerine getirebilmesi için isteğe ek uzantılar gerekiyor.
+
+511 - Network Authentication Required: Ağa erişim için kimlik doğrulaması gerekiyor (örneğin halka açık Wi-Fi giriş ekranları).
+
+599 - Network Connect Timeout Error: Standart dışı kod; vekil sunucunun arkasındaki ağ bağlantısında zaman aşımı oluştu.
