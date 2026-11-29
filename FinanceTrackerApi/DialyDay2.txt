@@ -1,0 +1,5 @@
+Bugunun hedefi transactioni dis dunyayi acmayi birakip DTO yapisina gecmek ve geçersiz verileri API kapısında Validasyon ile durdurmak.
+
+Neden DTO kullaniyoruz? Post ta kullanicidan ID almasina gerek yoktur eger Entity sinifini dogrudan Api ya acmak hem gereksiz alanları dışarı sızdırır hem de ileride veri tabanı tabloların büyüdüğünde over-posting (kullanıcının yetkisi olmayan alanları değiştirmesi) güvenlik açığına yol açar.
+
+Bizde bugun DTO yapısına geçiş yapacağız ve API kapısında validasyon ile geçersiz verileri durduracağız. Bu sayede hem güvenliği artırmış olacağız hem de kullanıcıya sadece gerekli alanları sunmuş olacağız.

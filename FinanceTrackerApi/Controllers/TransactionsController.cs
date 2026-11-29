@@ -2,13 +2,17 @@
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 
+//DTOs dosyalarini ekleriz .. is added DTOs
+using FinanceTrackerApi.DTOs;
+
+
 namespace FinanceTrackerApi.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
     public class TransactionsController : ControllerBase
     {
-        private static List<Transaction> _transactions = new();
+        private static List<Transaction> _transactions = new(); // _transactions dememiz burda aslinada pointerini aldigimiz anlamina geliyor
 
 
         static TransactionsController()
@@ -46,45 +50,45 @@ namespace FinanceTrackerApi.Controllers
 
         //new user add
         [HttpPost]
-        public IActionResult Create([FromBody] Transaction newTransaction) 
-        { 
-            if(newTransaction != null)
+        public IActionResult Create([FromBody] CreateTransactionDto dto) 
+        {
+            int newId;
+
+            if (_transactions.Any())
             {
-                newTransaction.Id = _transactions.Any() ? _transactions.Max(t => t.Id) + 1 : 1;
-                _transactions.Add(newTransaction);
-                return CreatedAtAction(nameof(GetById), new { id = newTransaction.Id },newTransaction);
+                 newId = _transactions.Max(t => t.Id) + 1;
             }
             else
             {
-                return BadRequest();
+                newId = 1;
             }
+
+            Transaction newmember = new Transaction(newId,dto.title, dto.amount, dto.type, dto.date);
+
+            _transactions.Add(newmember);
+
+            return CreatedAtAction(nameof(GetById), new { id = newmember.Id }, newmember);
+        
         }
 
         //user Update
         [HttpPut("{id}")]
-        public IActionResult Update(int id, [FromBody] Transaction updatedTransaction)
+        public IActionResult Update(int id, [FromBody] UpdateTransactionDto dto)
         {
 
-            if(updatedTransaction == null || updatedTransaction.Id != id)
+            var transaction = _transactions.FirstOrDefault(t=> t.Id == id);
+            if (transaction == null)
             {
-                return BadRequest();
+                return NotFound();
             }
-            else
-            {
-                var existingTransaction = _transactions.FirstOrDefault(t => t.Id == id);
-                if (existingTransaction == null)
-                {
-                    return new NotFoundResult();
-                }
-                else
-                {
-                    existingTransaction.Title = updatedTransaction.Title;
-                    existingTransaction.Amount = updatedTransaction.Amount;
-                    existingTransaction.Type = updatedTransaction.Type;
-                    existingTransaction.Date = updatedTransaction.Date;
-                    return new OkObjectResult(existingTransaction);
-                }
-            }
+
+            transaction.Title = dto.title;
+            transaction.Amount = dto.amount;
+            transaction.Type = dto.type;
+            transaction.Date = dto.date;
+
+            return NoContent();
+
         }
 
         //User Delete
