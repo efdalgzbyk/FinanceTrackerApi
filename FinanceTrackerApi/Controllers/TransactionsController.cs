@@ -2,8 +2,12 @@
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 
+//EF core kutuphanesi dahil edilir.... Edilmezse C#, ToListAsync() metodunu yanlış bir sınıfta (AsyncEnumerable) arıyor.
+using Microsoft.EntityFrameworkCore; 
+
 //DTOs dosyalarini ekleriz .. is added DTOs
 using FinanceTrackerApi.DTOs;
+using FinanceTrackerApi.Data;
 
 
 namespace FinanceTrackerApi.Controllers
@@ -12,32 +16,33 @@ namespace FinanceTrackerApi.Controllers
     [Route("api/[controller]")]
     public class TransactionsController : ControllerBase
     {
-        private static List<Transaction> _transactions = new(); // _transactions dememiz burda aslinada pointerini aldigimiz anlamina geliyor
 
 
-        static TransactionsController()
+        //yeni tanimlamamiz static listi artik silip yerine AppDbContext ile veritabanina baglaniriz. Bu sayede veriler kalici olur.
+        //Tum metolari da async olarak degistiririz. Bu sayede veritabanina baglanirken uygulama donmez ve beklemez.>>>senkronizasyonlu sekilde calismasini saglar.
+        private readonly AppDbContext _context;
+
+        public TransactionsController(AppDbContext context)
         {
-            _transactions.Add(new Transaction(1, "Sample Transaction", 100.0m, "Income", DateTime.Now));
-            _transactions.Add(new Transaction(2, "Sample Transaction 2", 50.0m, "Expense", DateTime.Now));
-            _transactions.Add(new Transaction(3, "Sample Transaction 3", 75.0m, "Income", DateTime.Now));
+            _context = context;
         }
 
-        //5 endpoint in this era
 
         //Get all user transactions
         [HttpGet]
-        public IActionResult GetAll()
+        public async Task<IActionResult> GetAll()
         {
-            return Ok(_transactions);
+            var transactions = await _context.Transactions.ToListAsync();
+            return Ok(transactions);
         }
 
 
         //id is the found user
         [HttpGet("{id}")]
-        public IActionResult GetById(int id)
+        public async Task<IActionResult> GetById(int id)
         {
-            var transaction = _transactions.FirstOrDefault(t => t.Id == id);
-            if(transaction == null)
+            var transaction = await _context.Transactions.FindAsync(id);
+            if (transaction == null)
             {
                 return NotFound();
             }
@@ -50,61 +55,57 @@ namespace FinanceTrackerApi.Controllers
 
         //new user add
         [HttpPost]
-        public IActionResult Create([FromBody] CreateTransactionDto dto) 
+        public async Task<IActionResult> Create([FromBody] CreateTransactionDto dto) 
         {
-            int newId;
-
-            if (_transactions.Any())
+            var transaction = _context.Transactions.Add(new Transaction
             {
-                 newId = _transactions.Max(t => t.Id) + 1;
-            }
-            else
-            {
-                newId = 1;
-            }
-
-            Transaction newmember = new Transaction(newId,dto.title, dto.amount, dto.type, dto.date);
-
-            _transactions.Add(newmember);
-
-            return CreatedAtAction(nameof(GetById), new { id = newmember.Id }, newmember);
-        
+                Title = dto.title,
+                Amount = dto.amount,
+                Type = dto.type,
+                Date = dto.date
+            });
+            await _context.SaveChangesAsync();
+            return CreatedAtAction(nameof(GetById), new { id = transaction.Entity.Id }, transaction.Entity);
         }
 
         //user Update
         [HttpPut("{id}")]
-        public IActionResult Update(int id, [FromBody] UpdateTransactionDto dto)
+        public async Task<IActionResult> Update(int id, [FromBody] UpdateTransactionDto dto)
         {
-
-            var transaction = _transactions.FirstOrDefault(t=> t.Id == id);
+           var transaction = await _context.Transactions.FindAsync(id);
             if (transaction == null)
             {
                 return NotFound();
             }
+            else
+            {
+                transaction.Title = dto.title;
+                transaction.Amount = dto.amount;
+                transaction.Type = dto.type;
+                transaction.Date = dto.date;
+                await _context.SaveChangesAsync();
+                return Ok(transaction);
+            }
 
-            transaction.Title = dto.title;
-            transaction.Amount = dto.amount;
-            transaction.Type = dto.type;
-            transaction.Date = dto.date;
-
-            return NoContent();
 
         }
 
         //User Delete
         [HttpDelete("{id}")]
-        public IActionResult Delete(int id)
+        public async Task<IActionResult> Delete(int id)
         {
-            var transaction = _transactions.FirstOrDefault(t => t.Id == id);
-            if (transaction == null)
+            var transaction = await _context.Transactions.FindAsync(id);
+            if(transaction == null)
             {
                 return NotFound();
             }
             else
             {
-                _transactions.Remove(transaction);
+                _context.Transactions.Remove(transaction);
+                await _context.SaveChangesAsync();
                 return Ok(transaction);
             }
+
         }
 
 

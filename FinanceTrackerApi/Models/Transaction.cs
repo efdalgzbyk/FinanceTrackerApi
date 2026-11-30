@@ -8,6 +8,10 @@
         public string Type { get; set; } = string.Empty;
         public DateTime Date { get; set; }
 
+        public Transaction()
+        {
+        }
+
         public Transaction(int id, string title, decimal amount, string type, DateTime date)
         {
             Id = id;
@@ -16,5 +20,6 @@
             Type = type;
             Date = date;
         }
+
     }
 }
