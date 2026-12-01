@@ -13,6 +13,7 @@ namespace FinanceTrackerApi.DTOs
             [RegularExpression("Income|Expense", ErrorMessage = "Type must be either 'Income' or 'Expense'")]
             public string type { get; set; } = string.Empty;
             [Required]
-            public DateTime date { get; set; } = DateTime.Now; 
+            public DateTime date { get; set; } = DateTime.Now;
+            public int? categoryId { get; set; } //Eski kayitlarla cakismamamak icin nullable yaptik "?"
         }
     }

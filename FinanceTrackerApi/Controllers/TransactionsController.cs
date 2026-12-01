@@ -30,9 +30,30 @@ namespace FinanceTrackerApi.Controllers
 
         //Get all user transactions
         [HttpGet]
-        public async Task<IActionResult> GetAll()
+        public async Task<IActionResult> GetAll(//Metodun parametreleri, sorgu parametreleri olarak tanımlanır ve [FromQuery] özniteliği ile işaretlenir. Bu sayede, istemciden gelen sorgu parametreleri doğrudan metodun parametrelerine bağlanır.
+                                                [FromQuery] string? type,
+                                                [FromQuery] int? categoryId,
+                                                [FromQuery] DateTime? startDate,
+                                                [FromQuery] DateTime? endDate)
         {
-            var transactions = await _context.Transactions.ToListAsync();
+            var query = _context.Transactions //Sorugu hazirlanmasi
+                        .AsNoTracking() // Sadece okuma yaptigimiz icin EF coreu degisiklik takibini aradan kaldiriir ve boylece ram tuketimini azaltmis oluruz..
+                        .Include(t => t.Category) //SQL'deki JOIN işlemidir; harcamayla birlikte kategori bilgisini de getirir.
+                        .AsQueryable(); 
+
+            if (!string.IsNullOrEmpty(type))
+                query = query.Where(t => t.Type == type);
+
+            if (categoryId.HasValue)
+                query = query.Where(t => t.CategoryId == categoryId.Value);
+
+            if (startDate.HasValue)
+                query = query.Where(t => t.Date >= startDate.Value);
+
+            if (endDate.HasValue)
+                query = query.Where(t => t.Date <= endDate.Value);
+
+            var transactions = await query.ToListAsync();
             return Ok(transactions);
         }
 
@@ -62,7 +83,8 @@ namespace FinanceTrackerApi.Controllers
                 Title = dto.title,
                 Amount = dto.amount,
                 Type = dto.type,
-                Date = dto.date
+                Date = dto.date,
+                CategoryId = dto.categoryId.HasValue ? dto.categoryId.Value : (int?)null
             });
             await _context.SaveChangesAsync();
             return CreatedAtAction(nameof(GetById), new { id = transaction.Entity.Id }, transaction.Entity);
@@ -83,6 +105,7 @@ namespace FinanceTrackerApi.Controllers
                 transaction.Amount = dto.amount;
                 transaction.Type = dto.type;
                 transaction.Date = dto.date;
+                transaction.CategoryId = dto.categoryId.HasValue ? dto.categoryId.Value : (int?)null;
                 await _context.SaveChangesAsync();
                 return Ok(transaction);
             }

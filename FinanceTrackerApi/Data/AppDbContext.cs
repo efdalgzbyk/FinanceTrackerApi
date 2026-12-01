@@ -11,6 +11,10 @@ namespace FinanceTrackerApi.Data
         
         //tabloda transaction tablosunu referans olarak aliriz 
         public DbSet<Transaction> Transactions { get; set; }
+
+        //Category tablosunu referans olarak aliriz
+        public DbSet<Category> Categories { get; set; } 
+        
     }
 }
 

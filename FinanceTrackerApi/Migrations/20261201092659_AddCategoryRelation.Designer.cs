@@ -11,14 +11,29 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace FinanceTrackerApi.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20261130082210_InitialCreate")]
-    partial class InitialCreate
+    [Migration("20261201092659_AddCategoryRelation")]
+    partial class AddCategoryRelation
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "10.0.15");
+
+            modelBuilder.Entity("FinanceTrackerApi.Models.Category", b =>
+                {
+                    b.Property<int>("id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("name")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("id");
+
+                    b.ToTable("Categories");
+                });
 
             modelBuilder.Entity("FinanceTrackerApi.Models.Transaction", b =>
                 {
@@ -28,6 +43,9 @@ namespace FinanceTrackerApi.Migrations
 
                     b.Property<decimal>("Amount")
                         .HasColumnType("TEXT");
+
+                    b.Property<int?>("CategoryId")
+                        .HasColumnType("INTEGER");
 
                     b.Property<DateTime>("Date")
                         .HasColumnType("TEXT");
@@ -42,7 +60,23 @@ namespace FinanceTrackerApi.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("CategoryId");
+
                     b.ToTable("Transactions");
+                });
+
+            modelBuilder.Entity("FinanceTrackerApi.Models.Transaction", b =>
+                {
+                    b.HasOne("FinanceTrackerApi.Models.Category", "Category")
+                        .WithMany("transactions")
+                        .HasForeignKey("CategoryId");
+
+                    b.Navigation("Category");
+                });
+
+            modelBuilder.Entity("FinanceTrackerApi.Models.Category", b =>
+                {
+                    b.Navigation("transactions");
                 });
 #pragma warning restore 612, 618
         }

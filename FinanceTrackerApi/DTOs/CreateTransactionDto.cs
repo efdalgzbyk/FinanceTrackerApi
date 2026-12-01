@@ -16,5 +16,7 @@ namespace FinanceTrackerApi.DTOs
         [Required]
         public DateTime date { get; set; } = DateTime.Now;
 
+        public int? categoryId { get; set; } //Eski kayitlarla cakismamamak icin nullable yaptik "?"
+
     }
 }
