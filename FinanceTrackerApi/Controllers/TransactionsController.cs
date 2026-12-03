@@ -7,11 +7,14 @@ using Microsoft.AspNetCore.Mvc;
 using FinanceTrackerApi.DTOs;
 //Service komutlarini baglariz
 using FinanceTrackerApi.Services;
+using Microsoft.AspNetCore.Authorization;
 
 namespace FinanceTrackerApi.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
+    //Guvenlik kontrolu icin Authorize eklenir. Bu sayede kullanici girisi yapmadan bu controllerdaki metodlara erisim saglanir.
+    [Authorize]
     public class TransactionsController : ControllerBase
     {
 

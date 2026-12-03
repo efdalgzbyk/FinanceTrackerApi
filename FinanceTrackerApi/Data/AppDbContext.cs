@@ -15,6 +15,9 @@ namespace FinanceTrackerApi.Data
         //Category tablosunu referans olarak aliriz
         public DbSet<Category> Categories { get; set; } 
         
+        //User tablosunun referans olarak aliriz
+        public DbSet<User> User { get; set; }
+        
     }
 }
 

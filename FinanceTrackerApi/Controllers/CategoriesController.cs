@@ -4,10 +4,13 @@
 using Microsoft.EntityFrameworkCore;
 using FinanceTrackerApi.Models;
 using FinanceTrackerApi.Data;
+using Microsoft.AspNetCore.Authorization;
 namespace FinanceTrackerApi.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
+    //Guvenlik kontrolu icin Authorize eklenir. Bu sayede kullanici girisi yapmadan bu controllerdaki metodlara erisim engellenir.
+    [Authorize]
     public class CategoriesController : ControllerBase
     {
         private readonly AppDbContext _context;
