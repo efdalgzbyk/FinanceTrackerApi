@@ -16,7 +16,11 @@ namespace FinanceTrackerApi.Controllers
     {
         public AppDbContext _context;
         public IConfiguration _configuration;
-
+        public AuthController(AppDbContext context, IConfiguration configuration)
+        {
+            _context = context;
+            _configuration = configuration;
+        }
 
         //Kayir olma ve konrol....
         [HttpPost("Register")]
@@ -48,10 +52,10 @@ namespace FinanceTrackerApi.Controllers
         {
 
             var user = await _context.User.FirstOrDefaultAsync(u => u.Username == dto.Username);
-            
-            if (User == null)
+
+            if (user == null || !BCrypt.Net.BCrypt.Verify(dto.Password, user.PasswordHash))
             {
-                return Unauthorized("Kullanici adi veya sifre hatali");
+                return Unauthorized("Kullanıcı adı veya şifre hatalı.");
             }
 
             //Dogrulama basariyla Jwt uret ve dondur..
@@ -71,7 +75,7 @@ namespace FinanceTrackerApi.Controllers
             };
 
             //Simdide tokenimiz byt dizisine cevircez UTF8.GetBytes() metodu ile
-            var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_configuration["Jwt:Key"]));
+            var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_configuration["Jwt:Key"]!));
             var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
 
             //Tokenin ozelliklerini tanimlariz. kimin urettigi kimin kullicagi....

@@ -2,7 +2,6 @@
 using FinanceTrackerApi.DTOs;
 using FinanceTrackerApi.Models;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 
 //EF core kutuphanesi dahil edilir.... Edilmezse C#, ToListAsync() metodunu yanlış bir sınıfta (AsyncEnumerable) arıyor.
 using Microsoft.EntityFrameworkCore;
@@ -52,7 +51,7 @@ namespace FinanceTrackerApi.Services
         }
 
         //Id Found
-        public async Task<Transaction> GetByIdAsync(int id)
+        public async Task<Transaction?> GetByIdAsync(int id)
         {
             return await _context.Transactions.FindAsync(id);
                 
@@ -78,7 +77,7 @@ namespace FinanceTrackerApi.Services
         }
 
         //User Update
-        public async Task<Transaction> UpdateAsync(int id, [FromBody] UpdateTransactionDto dto)
+        public async Task<Transaction?> UpdateAsync(int id, [FromBody] UpdateTransactionDto dto)
         {
             var transaction = await _context.Transactions.FindAsync(id);
             
@@ -107,5 +106,45 @@ namespace FinanceTrackerApi.Services
             await _context.SaveChangesAsync();
             return true;
         }
+
+        //
+        public async Task<SummaryDto> GetSummaryAsync(int? year, int? month)
+        {
+            var query = _context.Transactions.AsNoTracking().AsQueryable();
+
+            if (year.HasValue) query = query.Where(t => t.Date.Year == year.Value);
+
+            if (month.HasValue) query = query.Where(t => t.Date.Month == month.Value);
+
+
+
+            var transaction = await query.ToListAsync();
+
+            var totalIncome = transaction
+                .Where(t => t.Type == "Income")
+                .Sum(t => t.Amount);
+
+            var totalExpense = transaction
+                .Where(t => t.Type == "Expense")
+                .Sum(t => t.Amount);
+
+            return new SummaryDto
+            {
+                TotalIncome = totalIncome,
+                TotalExpense = totalExpense,
+                Balance = totalIncome - totalExpense,
+                TransactionCount = transaction.Count
+            };
+
+
+
+
+
+
+
+
+        }
+
+
     }
 }
