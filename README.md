@@ -25,9 +25,9 @@ Kişisel gelir ve giderleri takip etmek için geliştirilen **ASP.NET Core Web A
 * [x] **2. Gün (29 Kasım):** `CreateTransactionDto` ve `UpdateTransactionDto` sınıflarına geçiş, Data Annotations ile API kapısında validasyon ve standart HTTP durum kodları.
 * [x] **3. Gün (30 Kasım):** Entity Framework Core entegrasyonu, `AppDbContext` kurulumu ve ilk Migration ile kalıcı veri tabanına geçiş.
 * [x] **4. Gün (1 Aralık):** `Category` tablosu ile 1-N ilişki kurulumu, LINQ ile tarih/kategori filtreleme ve `AsNoTracking()` optimizasyonu.
-* [ ] **5. Gün (2 Aralık):** İş mantığının `TransactionService` katmanına taşınması ve `ITransactionService` ile Dependency Injection (`AddScoped`).
-* [ ] **6. Gün (3 Aralık):** Global Exception Handling Middleware eklenmesi ve JWT tabanlı kimlik doğrulama (`[Authorize]`).
-* [ ] **7. Gün (4 Aralık):** Aylık toplam gelir, gider ve kalan bakiye hesaplayan `/api/summary` endpoint'i ve final düzenlemeler.
+* [x] **5. Gün (2 Aralık):** İş mantığının `TransactionService` katmanına taşınması ve `ITransactionService` ile Dependency Injection (`AddScoped`).
+* [x] **6. Gün (3 Aralık):** Global Exception Handling Middleware eklenmesi ve JWT tabanlı kimlik doğrulama (`[Authorize]`).
+* [x] **7. Gün (4 Aralık):** Aylık toplam gelir, gider ve kalan bakiye hesaplayan `/api/summary` endpoint'i ve final düzenlemeler.
 
 ## Kurulum ve Çalıştırma
 
